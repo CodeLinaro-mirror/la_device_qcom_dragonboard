@@ -18,4 +18,4 @@
 # It defines the base product definition for device bring up.
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/brillo_base_qcom_dragonboard.mk
+    $(LOCAL_DIR)/dragonboard.mk

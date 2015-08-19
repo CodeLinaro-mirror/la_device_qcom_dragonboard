@@ -14,4 +14,4 @@
 # limitations under the License.
 #
 
-add_lunch_combo brillo_base_qcom_dragonboard-eng
+add_lunch_combo dragonboard-eng

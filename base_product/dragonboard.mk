@@ -16,7 +16,7 @@
 
 $(call inherit-product, device/generic/brillo/brillo_base.mk)
 
-PRODUCT_NAME := brillo_base_qcom_dragonboard
+PRODUCT_NAME := dragonboard
 PRODUCT_BRAND := Brillo
 
 PRODUCT_DEVICE := dragonboard
