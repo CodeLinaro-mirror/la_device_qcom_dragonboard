@@ -20,3 +20,5 @@ PRODUCT_NAME := dragonboard
 PRODUCT_BRAND := Brillo
 
 PRODUCT_DEVICE := dragonboard
+
+WIFI_INIT_MODULE := qcwcn
