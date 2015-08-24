@@ -19,7 +19,7 @@
 set -e
 
 # Location of where the Brillo OS image is built.
-BRILLO_OUT_DIR=${BRILLO_OUT_DIR:-${ANDROID_BUILD_TOP}/out/target/product/brillo_dragon}
+BRILLO_OUT_DIR=${BRILLO_OUT_DIR:-${ANDROID_PRODUCT_OUT}}
 
 # Location of binary blobs supplied by the vendor.
 VENDOR_DIR=$(dirname "${0}")/vendor_partitions
