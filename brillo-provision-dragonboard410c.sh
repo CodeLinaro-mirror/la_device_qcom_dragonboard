@@ -121,11 +121,8 @@ BOARD_PARTITIONS+="system_b:${BRILLO_GUID_TYPE}:256M: "
 BOARD_PARTITIONS+="oem_b:${BRILLO_GUID_TYPE}:64M: "
 
 # Last partition takes up the rest of the disk - we use this for
-# userdata which is created with the mkuserimg.sh tool.
-echo "Creating \"userdata\" file system."
-USER_DATA_IMAGE="${WORKDIR}/userdata.bin"
-mkuserimg.sh usrimg "${USER_DATA_IMAGE}" ext4 /data 256M > /dev/null
-BOARD_PARTITIONS+="userdata:${BRILLO_GUID_TYPE}:256M:${USER_DATA_IMAGE} "
+# userdata.
+BOARD_PARTITIONS+="userdata:${BRILLO_GUID_TYPE}:256M:${BRILLO_OUT_DIR}/userdata.img "
 
 # Create disk image file and add partitions specified in
 # BOARD_PARTITIONS in order.
