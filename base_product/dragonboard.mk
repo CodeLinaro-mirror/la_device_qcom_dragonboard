@@ -21,8 +21,6 @@ PRODUCT_BRAND := Brillo
 
 PRODUCT_DEVICE := dragonboard
 
-WIFI_INIT_MODULE := qcwcn
-
 # Install DragonBoard-specific config file for weaved.
 PRODUCT_COPY_FILES += \
   device/qcom/dragonboard/base_product/weaved.conf:system/etc/weaved/weaved.conf

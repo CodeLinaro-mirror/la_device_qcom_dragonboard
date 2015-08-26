@@ -27,3 +27,4 @@ BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 PRODUCT_COPY_FILES += \
     device/qcom/dragonboard/fstab.device:root/fstab.device
 
+WIFI_INIT_MODULE := qcwcn
