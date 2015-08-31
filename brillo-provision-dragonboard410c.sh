@@ -111,13 +111,13 @@ BOARD_PARTITIONS+="system:${LINUX_GUID_TYPE}:256M:${BRILLO_OUT_DIR}/system.img "
 # partitions. We likely want type GUIDs depending on A/B and usage.
 BRILLO_GUID_TYPE="7762a6b9-9d60-476a-8d40-a6a8850f80e9"
 
-# For now, put the OS in slot A and make slot B empty.
+# For now, put the OS in both slot A and B (in the future once updates
+# are working, only put it in slot A).
 BOARD_PARTITIONS+="boot_a:${BRILLO_GUID_TYPE}:32M:${BRILLO_OUT_DIR}/boot.img "
 BOARD_PARTITIONS+="system_a:${BRILLO_GUID_TYPE}:256M:${BRILLO_OUT_DIR}/system.img "
 BOARD_PARTITIONS+="oem_a:${BRILLO_GUID_TYPE}:64M: "
-
-BOARD_PARTITIONS+="boot_b:${BRILLO_GUID_TYPE}:32M: "
-BOARD_PARTITIONS+="system_b:${BRILLO_GUID_TYPE}:256M: "
+BOARD_PARTITIONS+="boot_b:${BRILLO_GUID_TYPE}:32M:${BRILLO_OUT_DIR}/boot.img "
+BOARD_PARTITIONS+="system_b:${BRILLO_GUID_TYPE}:256M:${BRILLO_OUT_DIR}/system.img "
 BOARD_PARTITIONS+="oem_b:${BRILLO_GUID_TYPE}:64M: "
 
 # Last partition takes up the rest of the disk - we use this for
