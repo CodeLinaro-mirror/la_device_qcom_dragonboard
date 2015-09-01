@@ -18,7 +18,7 @@
 $(call set_soc, qcom, msm8916)
 
 # Add wifi controlller
-$(call add_peripheral, qcom, wifi/wcn3620)
+# $(call add_peripheral, qcom, wifi/wcn3620)
 
 BOARD_SYSTEMIMAGE_PARTITION_SIZE := 268435456
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 134217728
