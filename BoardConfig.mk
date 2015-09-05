@@ -28,5 +28,3 @@ TARGET_BOARD_INFO_FILE := device/qcom/dragonboard/board-info.txt
 
 PRODUCT_COPY_FILES += \
     device/qcom/dragonboard/fstab.device:root/fstab.device
-
-WIFI_INIT_MODULE := qcwcn
