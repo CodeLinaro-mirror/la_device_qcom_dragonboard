@@ -94,16 +94,24 @@ BOARD_PARTITIONS+="sec:303e6ac3-af15-4c54-9e9b-d9a8fbecf401:16K:${VENDOR_DIR}/se
 BOARD_PARTITIONS+="aboot:400ffdcd-22e0-47e7-9a23-f16ed9382388:1024K:${VENDOR_DIR}/aboot.bin "
 BOARD_PARTITIONS+="abootbak:ebd0a0a2-b9e5-4433-87c0-68b6b72699c7:1024K:${VENDOR_DIR}/aboot.bin "
 
-# The Android misc partition.
-#
-# TODO(zeuthen): Use a host-version of bootctl to populate the misc
-# partition with data indicating that slot A is GOOD.
-BOARD_PARTITIONS+="misc:${LINUX_GUID_TYPE}:1024K: "
+# Setup the Android misc partition with slot_suffix (at offset 864,
+# see bootable/recovery/bootloader.h) indicating it should use the
+# first slot. Also include boot_control_copy specific data (see
+# system/extras/boot_control_copy/bootinfo.h).
+MISC_PART="${WORKDIR}/misc.bin"
+MISC_PART_SIZE_BYTES=$((1024*1024))
+MISC_PART_SLOT_SUFFIX_OFFSET=864
+SLOT_SUFFIX_DATA="_a\\x00\x00BCc\\x00\\x00\\x01"
+dd if=/dev/zero of="${MISC_PART}" bs=1 count=0 \
+  seek=${MISC_PART_SIZE_BYTES} status=none
+echo -n -e ${SLOT_SUFFIX_DATA} > "${WORKDIR}/slot_suffix"
+dd if="${WORKDIR}/slot_suffix" of="${MISC_PART}" bs=1 count=32 \
+  seek=${MISC_PART_SLOT_SUFFIX_OFFSET} status=none conv=notrunc
+BOARD_PARTITIONS+="misc:${LINUX_GUID_TYPE}:${MISC_PART_SIZE_BYTES}:${MISC_PART} "
 
-# TODO(zeuthen): replace {boot,system} by just a single boot partition
-# containing the Brillo Boot Selector kernel and initramfs.
+# The boot partition, used by system/extras/boot_control_copy as the
+# destination when making a slot active.
 BOARD_PARTITIONS+="boot:${LINUX_GUID_TYPE}:32M:${BRILLO_OUT_DIR}/boot.img "
-BOARD_PARTITIONS+="system:${LINUX_GUID_TYPE}:256M:${BRILLO_OUT_DIR}/system.img "
 
 # Brillo-specific partitions.
 

@@ -24,3 +24,9 @@ PRODUCT_DEVICE := dragonboard
 # Install DragonBoard-specific config file for weaved.
 PRODUCT_COPY_FILES += \
   device/qcom/dragonboard/base_product/weaved.conf:system/etc/weaved/weaved.conf
+
+# Include bootctl utility and the copy-boot_X-to-boot implementation
+# of the boot_control HAL.
+PRODUCT_PACKAGES += \
+	bootctl \
+	bootctrl.default
