@@ -24,6 +24,8 @@ BOARD_SYSTEMIMAGE_PARTITION_SIZE := 268435456
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 134217728
 BOARD_CACHEIMAGE_PARTITION_SIZE := 268435456
 
+TARGET_BOARD_INFO_FILE := device/qcom/dragonboard/board-info.txt
+
 PRODUCT_COPY_FILES += \
     device/qcom/dragonboard/fstab.device:root/fstab.device
 
