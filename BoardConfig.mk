@@ -32,3 +32,5 @@ PRODUCT_COPY_FILES += \
 
 BOARD_SEPOLICY_DIRS += \
     device/qcom/dragonboard/sepolicy
+
+TARGET_BOARD_PLATFORM := msm8916
