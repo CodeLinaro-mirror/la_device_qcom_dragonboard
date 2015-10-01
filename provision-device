@@ -1,0 +1,28 @@
+#!/bin/sh
+
+fastboot \
+  flash partition ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/partitions/partition-tables.bin \
+  flash modem ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/modem.bin \
+  flash fsc ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/fsc.bin \
+  flash sbl1 ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/sbl1.bin \
+  flash sbl1bak ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/sbl1.bin \
+  flash rpm ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/rpm.bin \
+  flash rpmbak ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/rpm.bin \
+  flash tz ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/tz.bin \
+  flash tzbak ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/tz.bin \
+  flash hyp ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/hyp.bin \
+  flash hypbak ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/hyp.bin \
+  flash modemst1 ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/modemst1.bin \
+  flash modemst2 ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/modemst2.bin \
+  flash DDR ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/DDR.bin \
+  flash fsg ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/fsg.bin \
+  flash sec ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/sec.bin \
+  flash aboot ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/aboot.bin \
+  flash abootbak ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/vendor_partitions/aboot.bin \
+  flash misc ${ANDROID_BUILD_TOP}/device/qcom/dragonboard/partitions/misc.bin \
+  flash boot ${ANDROID_PRODUCT_OUT}/boot.img \
+  flash boot_a ${ANDROID_PRODUCT_OUT}/boot.img \
+  flash system_a ${ANDROID_PRODUCT_OUT}/system.img \
+  flash boot_b ${ANDROID_PRODUCT_OUT}/boot.img \
+  flash system_b ${ANDROID_PRODUCT_OUT}/system.img \
+  flash userdata ${ANDROID_PRODUCT_OUT}/userdata.img "$@"
