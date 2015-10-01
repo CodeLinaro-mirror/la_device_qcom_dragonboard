@@ -28,5 +28,3 @@ TARGET_BOARD_INFO_FILE := device/qcom/dragonboard/board-info.txt
 
 PRODUCT_COPY_FILES += \
     device/qcom/dragonboard/fstab:root/fstab.${soc_name}
-
-TARGET_BOARD_PLATFORM := msm8916
