@@ -29,3 +29,6 @@ TARGET_BOARD_INFO_FILE := device/qcom/dragonboard/board-info.txt
 PRODUCT_COPY_FILES += \
     device/qcom/dragonboard/fstab:root/fstab.${soc_name} \
     device/qcom/dragonboard/provision-device:provision-device
+
+BOARD_SEPOLICY_DIRS += \
+    device/qcom/dragonboard/sepolicy
