@@ -24,13 +24,3 @@ PRODUCT_DEVICE := dragonboard
 # Install DragonBoard-specific config file for weaved.
 PRODUCT_COPY_FILES += \
   device/qcom/dragonboard/base_product/weaved.conf:system/etc/weaved/weaved.conf
-
-# Install DragonBoard-specific audio policy, audio efects config and mixer path files.
-PRODUCT_COPY_FILES += \
-  device/qcom/dragonboard/base_product/audio_policy.conf:system/etc/audio_policy.conf \
-  device/qcom/dragonboard/base_product/audio_effects.conf:system/etc/audio_effects.conf \
-  device/qcom/dragonboard/base_product/mixer_paths_sbc.xml:system/etc/mixer_paths_sbc.xml
-
-# Include the copy-boot_X-to-boot implementation of the boot_control HAL.
-PRODUCT_PACKAGES += \
-  bootctrl.default
