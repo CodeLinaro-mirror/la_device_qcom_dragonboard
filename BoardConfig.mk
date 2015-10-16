@@ -30,6 +30,12 @@ PRODUCT_COPY_FILES += \
     device/qcom/dragonboard/fstab:root/fstab.${soc_name} \
     device/qcom/dragonboard/provision-device:provision-device
 
+# Install DragonBoard-specific audio policy, audio effects config and mixer path files.
+PRODUCT_COPY_FILES += \
+  device/qcom/dragonboard/base_product/audio_policy.conf:system/etc/audio_policy.conf \
+  device/qcom/dragonboard/base_product/audio_effects.conf:system/etc/audio_effects.conf \
+  device/qcom/dragonboard/base_product/mixer_paths_sbc.xml:system/etc/mixer_paths_sbc.xml
+
 BOARD_SEPOLICY_DIRS += \
     device/qcom/dragonboard/sepolicy
 
