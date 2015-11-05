@@ -22,6 +22,7 @@ fastboot \
   flash sec ${VENDOR_PARTITION_BIN_SRC}/sec.bin \
   flash aboot ${VENDOR_PARTITION_BIN_SRC}/aboot.bin \
   flash abootbak ${VENDOR_PARTITION_BIN_SRC}/aboot.bin \
+  flash misc ${PARTITION_BIN_SRC}/misc.bin \
   flash boot_a ${ANDROID_PRODUCT_OUT}/boot.img \
   flash system_a ${ANDROID_PRODUCT_OUT}/system.img \
   flash boot_b ${ANDROID_PRODUCT_OUT}/boot.img \
