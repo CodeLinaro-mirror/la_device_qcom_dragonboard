@@ -30,33 +30,10 @@ PRODUCT_COPY_FILES += \
     device/qcom/dragonboard/fstab:root/fstab.${soc_name} \
     device/qcom/dragonboard/provision-device:provision-device
 
-# Install DragonBoard-specific audio policy, audio effects config, media codecs and mixer path files.
-PRODUCT_COPY_FILES += \
-  device/qcom/dragonboard/base_product/audio_policy.conf:system/etc/audio_policy.conf \
-  device/qcom/dragonboard/base_product/audio_effects.conf:system/etc/audio_effects.conf \
-  device/qcom/dragonboard/base_product/mixer_paths_sbc.xml:system/etc/mixer_paths_sbc.xml \
-  device/qcom/dragonboard/base_product/media_codecs_8916.xml:system/etc/media_codecs.xml
-
 BOARD_SEPOLICY_DIRS += \
     device/qcom/dragonboard/sepolicy
 
 TARGET_BOARD_PLATFORM := msm8916
-
-# Audio feature flags
-BOARD_USES_ALSA_AUDIO := true
-AUDIO_FEATURE_ENABLED_EXTN_RESAMPLER := true
-AUDIO_FEATURE_ENABLED_HFP := true
-AUDIO_FEATURE_ENABLED_MULTI_VOICE_SESSIONS := true
-AUDIO_FEATURE_ENABLED_VOICE_CONCURRENCY := true
-AUDIO_FEATURE_ENABLED_WFD_CONCURRENCY := true
-BOARD_USES_SRS_TRUEMEDIA := true
-AUDIO_FEATURE_ENABLED_DS2_DOLBY_DAP := true
-AUDIO_FEATURE_ENABLED_ACDB_LICENSE := true
-DOLBY_DAP_HW_QDSP_HAL_API := true
-DOLBY_UDC_MULTICHANNEL_PCM_OFFLOAD := false
-MM_AUDIO_ENABLED_FTM := true
-MM_AUDIO_ENABLED_SAFX := true
-TARGET_USES_QCOM_MM_AUDIO := true
 
 # Enable bluetooth
 BOARD_HAVE_BLUETOOTH_QCOM := true
